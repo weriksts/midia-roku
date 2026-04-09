@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<h2>ADM Midia</h2>
+
+Tipo
+
+<select id="tipo">
+<option value="video">video</option>
+<option value="imagem">imagem</option>
+</select>
+
+<br><br>
+
+ID Google Drive
+
+<input id="id">
+
+<br><br>
+
+Tempo imagem
+
+<input id="tempo">
+
+<br><br>
+
+<button onclick="add()">Adicionar</button>
+
+<button onclick="baixar()">Baixar playlist</button>
+
+<pre id="lista"></pre>
+
+<script>
+
+let lista = []
+
+function add(){
+
+let tipo = document.getElementById("tipo").value
+let id = document.getElementById("id").value
+let tempo = document.getElementById("tempo").value
+
+let item = {
+tipo: tipo,
+url: "https://drive.google.com/uc?id=" + id
+}
+
+if(tipo == "imagem"){
+item.tempo = Number(tempo)
+}
+
+lista.push(item)
+
+document.getElementById("lista").innerText =
+JSON.stringify(lista, null, 2)
+
+}
+
+function baixar(){
+
+let blob = new Blob(
+[JSON.stringify(lista, null, 2)],
+{type:"application/json"}
+)
+
+let a = document.createElement("a")
+
+a.href = URL.createObjectURL(blob)
+a.download = "playlist.json"
+a.click()
+
+}
+
+</script>
+
+</body>
+</html>
