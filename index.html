@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Midia Indoor</title>
+</head>
+
+<body style="margin:0;background:black">
+
+<div id="player"></div>
+
+<script>
+
+let lista = []
+let atual = 0
+
+async function carregar(){
+
+let res = await fetch("playlist.json")
+lista = await res.json()
+
+tocar()
+
+}
+
+function tocar(){
+
+let player = document.getElementById("player")
+player.innerHTML = ""
+
+let item = lista[atual]
+
+if(item.tipo == "video"){
+
+let v = document.createElement("video")
+
+v.src = item.url
+v.autoplay = true
+v.style.width = "100%"
+v.style.height = "100%"
+v.onended = proximo
+
+player.appendChild(v)
+
+}
+
+if(item.tipo == "imagem"){
+
+let img = document.createElement("img")
+
+img.src = item.url
+img.style.width = "100%"
+img.style.height = "100%"
+
+player.appendChild(img)
+
+setTimeout(proximo, item.tempo * 1000)
+
+}
+
+}
+
+function proximo(){
+
+atual++
+
+if(atual >= lista.length){
+atual = 0
+}
+
+tocar()
+
+}
+
+carregar()
+
+setInterval(carregar, 10000)
+
+</script>
+
+</body>
+</html>
